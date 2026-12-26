@@ -51,6 +51,15 @@ const props = defineProps(['headerIcon'])
     padding-inline-end: 1rem !important;
 }
 
+/* Animating grid-template-rows/padding forces layout+repaint every frame,
+   which phones drop frames on. Open instantly on small screens instead. */
+@media (max-width: 767px) {
+    .info-card.collapse,
+    .info-card.collapse > .collapse-content {
+        transition: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .info-card.collapse {
         transition: none;
