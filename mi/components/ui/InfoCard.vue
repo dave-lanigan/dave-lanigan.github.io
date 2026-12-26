@@ -21,7 +21,7 @@ const props = defineProps(['headerIcon'])
 <style>
 .info-card.collapse {
     grid-template-rows: max-content 0fr;
-    transition: grid-template-rows 0.18s ease-out;
+    transition: grid-template-rows 0.15s ease-out;
 }
 
 .info-card.collapse:not(.collapse-close):has(> input[type="checkbox"]:checked),
@@ -29,9 +29,10 @@ const props = defineProps(['headerIcon'])
     grid-template-rows: max-content 1fr;
 }
 
-.info-card .collapse-content {
+.info-card.collapse > .collapse-content {
     min-height: 0;
-    transition: none;
+    padding-bottom: 0;
+    transition: padding-bottom 0.15s ease-out;
 }
 
 .info-card .collapse-content > .info-card-inner {
@@ -39,10 +40,11 @@ const props = defineProps(['headerIcon'])
     overflow: hidden;
 }
 
-.info-card:not(.collapse-close) > input[type="checkbox"]:checked ~ .collapse-content,
-.info-card:not(.collapse-close) > input[type="radio"]:checked ~ .collapse-content {
+.info-card.collapse:not(.collapse-close) > input[type="checkbox"]:checked ~ .collapse-content,
+.info-card.collapse:not(.collapse-close) > input[type="radio"]:checked ~ .collapse-content {
     visibility: visible;
     min-height: 0;
+    padding-bottom: 1rem;
 }
 
 .info-card .collapse-title {
